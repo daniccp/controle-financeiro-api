@@ -73,7 +73,6 @@ public class FinancialTransactionServiceImpl implements FinancialTransactionServ
         entity.setDescription(dto.getDescription());
         entity.setGrossAmount(dto.getGrossAmount());
         entity.setDiscounts(convertDtoToEntityDiscounts(dto.getDiscounts()));
-        entity.setBillingType(dto.getBillingType());
         entity.setPaymentDate(dto.getPaymentDate());
         entity.setPaymentType(dto.getPaymentType());
 
@@ -197,7 +196,6 @@ public class FinancialTransactionServiceImpl implements FinancialTransactionServ
         entity.setDescription(dto.getDescription());
         entity.setGrossAmount(dto.getGrossAmount());
         entity.setDiscounts(convertDtoToEntityDiscounts(dto.getDiscounts()));
-        entity.setBillingType(dto.getBillingType());
         entity.setPaymentDate(dto.getPaymentDate());
         entity.setPaymentType(dto.getPaymentType());
         // creationDate, status e netAmount serão definidos pelo @PrePersist
@@ -244,7 +242,6 @@ public class FinancialTransactionServiceImpl implements FinancialTransactionServ
         resp.setDiscounts(convertEntityToDtoDiscounts(entity.getDiscounts()));
         resp.setNetAmount(entity.getNetAmount());
         resp.setPaymentDate(entity.getPaymentDate());
-        resp.setBillingType(entity.getBillingType());
         resp.setPaymentType(entity.getPaymentType());
         resp.setCreationDate(entity.getCreationDate());
         return resp;

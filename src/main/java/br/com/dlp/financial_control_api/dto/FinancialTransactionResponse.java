@@ -23,10 +23,8 @@ public class FinancialTransactionResponse {
     private List<DiscountDTO> discounts;
     private BigDecimal netAmount;
     private LocalDateTime paymentDate;
-    private String billingType;
     private PaymentType paymentType;
     private LocalDateTime creationDate;
-
 
     @Data
     @AllArgsConstructor

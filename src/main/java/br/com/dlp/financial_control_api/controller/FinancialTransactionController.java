@@ -22,8 +22,7 @@ public class FinancialTransactionController {
 
     @PostMapping
     public ResponseEntity<FinancialTransactionResponse> create(
-            @Valid @RequestBody FinancialTransactionRequest dto
-    ) {
+            @Valid @RequestBody FinancialTransactionRequest dto) {
         FinancialTransactionResponse response = service.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -36,12 +35,12 @@ public class FinancialTransactionController {
 
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-            LocalDateTime end
-    ) {
+            LocalDateTime end) {
 
         List<FinancialTransactionResponse> transactions = service.getByPeriod(start, end);
         return ResponseEntity.ok(transactions);
     }
+
     @GetMapping("/{id}")
     public ResponseEntity<FinancialTransactionResponse> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));

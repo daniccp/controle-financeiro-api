@@ -49,9 +49,6 @@ public class FinancialTransaction {
     @Column(name = "data_pagamento")
     private LocalDateTime paymentDate;
 
-    @Column(name = "tipo_cobranca", length = 50)
-    private String billingType;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_pagamento", length = 20)
     private PaymentType paymentType;

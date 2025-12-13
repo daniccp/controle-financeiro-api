@@ -12,8 +12,6 @@ import java.util.List;
 @Repository
 public interface FinancialTransactionRepository extends JpaRepository<FinancialTransaction, Long> {
 
-    List<FinancialTransaction> findByPaymentDateBetween(LocalDateTime startDate, LocalDateTime endDate);
-
     boolean existsByDescriptionAndPaymentDate(String description, LocalDateTime paymentDate);
 
     List<FinancialTransaction> findByStatus(StatusTransaction status);

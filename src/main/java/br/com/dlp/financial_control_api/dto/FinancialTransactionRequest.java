@@ -32,8 +32,6 @@ public class FinancialTransactionRequest {
 
     private LocalDateTime paymentDate;
 
-    private String billingType;
-
     private PaymentType paymentType;
 
     @Data
