@@ -37,7 +37,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     implementation 'com.vladmihalcea:hibernate-types-60:2.21.1'
     implementation 'org.slf4j:slf4j-api:2.0.17'
-
+    implementation 'io.hypersistence:hypersistence-utils-hibernate-63:3.8.2'
 
 }
 

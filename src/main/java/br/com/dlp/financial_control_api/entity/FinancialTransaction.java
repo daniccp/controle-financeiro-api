@@ -25,7 +25,7 @@ public class FinancialTransaction {
     private Long id;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "tipo_transacao", nullable = false, length = 20)
     private TypeTransaction type;
 
     @Column(name = "descricao", nullable = false, length = 255)
@@ -49,7 +49,7 @@ public class FinancialTransaction {
     private LocalDateTime paymentDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_cobranca", length = 20)
+    @Column(name = "tipo_cobranca", length = 50)
     private PaymentType paymentType;
 
     @Column(name = "data_criacao", nullable = false, updatable = false)

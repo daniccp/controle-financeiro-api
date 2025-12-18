@@ -3,51 +3,8 @@
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
 
-    <changeSet id="1" author="system">
-        <createTable tableName="transacao_financeira">
-            <column name="id" type="BIGINT" autoIncrement="true">
-                <constraints primaryKey="true" nullable="false"/>
-            </column>
-            <column name="tipo" type="VARCHAR(20)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="descricao" type="VARCHAR(255)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="status" type="VARCHAR(20)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="valor_bruto" type="DECIMAL(15,2)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="descontos" type="JSON">
-                <constraints nullable="true"/>
-            </column>
-            <column name="valor_liquido" type="DECIMAL(15,2)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="data_pagamento" type="DATETIME">
-                <constraints nullable="true"/>
-            </column>
-            <column name="tipo_cobranca" type="VARCHAR(50)">
-                <constraints nullable="true"/>
-            </column>
-            <column name="data_criacao" type="DATETIME">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-    </changeSet>
-
-    <changeSet id="2" author="system">
-        <createIndex tableName="transacao_financeira" indexName="idx_data_pagamento">
-            <column name="data_pagamento"/>
-        </createIndex>
-        <createIndex tableName="transacao_financeira" indexName="idx_tipo_status">
-            <column name="tipo"/>
-            <column name="status"/>
-        </createIndex>
-    </changeSet>
-
+    <include file="db/changelog/1-create-transacao-financeira.xml"/>
 </databaseChangeLog>
+
