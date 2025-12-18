@@ -13,7 +13,6 @@ import org.hibernate.annotations.Type;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 
 @Entity
 @Table(name = "transacao_financeira")
@@ -29,7 +28,7 @@ public class FinancialTransaction {
     @Column(nullable = false, length = 20)
     private TypeTransaction type;
 
-    @Column(nullable = false)
+    @Column(name = "descricao", nullable = false, length = 255)
     private String description;
 
     @Enumerated(EnumType.STRING)
@@ -40,7 +39,7 @@ public class FinancialTransaction {
     private BigDecimal grossAmount;
 
     @Type(JsonType.class)
-    @Column(columnDefinition = "json")
+    @Column(name = "descontos", columnDefinition = "json")
     private List<Discount> discounts;
 
     @Column(name = "valor_liquido", nullable = false, precision = 15, scale = 2)
@@ -50,7 +49,7 @@ public class FinancialTransaction {
     private LocalDateTime paymentDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_pagamento", length = 20)
+    @Column(name = "tipo_cobranca", length = 20)
     private PaymentType paymentType;
 
     @Column(name = "data_criacao", nullable = false, updatable = false)
@@ -58,14 +57,20 @@ public class FinancialTransaction {
 
     @PrePersist
     protected void onCreate() {
-        creationDate = LocalDateTime.now();
+        this.creationDate = LocalDateTime.now();
+        if (this.status == null) {
+            this.status = StatusTransaction.PENDING;
+        }
         calculateNetAmount();
-        if (status == null) status = StatusTransaction.PENDING;
     }
 
     @PreUpdate
     protected void onUpdate() {
+
         calculateNetAmount();
+        if (this.status == StatusTransaction.PAID && this.paymentDate == null) {
+            this.paymentDate = LocalDateTime.now();
+        }
     }
 
     private void calculateNetAmount() {
@@ -73,14 +78,13 @@ public class FinancialTransaction {
             netAmount = BigDecimal.ZERO;
             return;
         }
-        BigDecimal totalDisconts = (discounts == null)
+        BigDecimal totalDiscounts = (discounts == null)
                 ? BigDecimal.ZERO
                 : discounts.stream()
                 .map(d -> d.getValue() == null ? BigDecimal.ZERO : d.getValue())
-                .filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        netAmount = grossAmount.subtract(totalDisconts);
+        netAmount = grossAmount.subtract(totalDiscounts);
 
         if (netAmount.compareTo(BigDecimal.ZERO) < 0) {
             netAmount = BigDecimal.ZERO;

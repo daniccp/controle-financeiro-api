@@ -2,11 +2,8 @@ package br.com.dlp.financial_control_api.service;
 
 import br.com.dlp.financial_control_api.dto.FinancialTransactionRequest;
 import br.com.dlp.financial_control_api.dto.FinancialTransactionResponse;
-import br.com.dlp.financial_control_api.enums.StatusTransaction;
-import br.com.dlp.financial_control_api.enums.TypeTransaction;
-
-import java.time.LocalDateTime;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 
 public interface FinancialTransactionService {
@@ -17,13 +14,7 @@ public interface FinancialTransactionService {
 
     FinancialTransactionResponse update(Long id, FinancialTransactionRequest dto);
 
-    List<FinancialTransactionResponse> findAll();
-
-    List<FinancialTransactionResponse> findByStatus(StatusTransaction status);
-
-    List<FinancialTransactionResponse> findByType(TypeTransaction type);
-
-    List<FinancialTransactionResponse> getByPeriod(LocalDateTime start, LocalDateTime end);
+    Page<FinancialTransactionResponse> findAll(Pageable pageable);
 
     FinancialTransactionResponse markAsPaid(Long id);
 
